@@ -1,0 +1,303 @@
+{
+  "info": {
+    "name": "Campus Event Reporting - Prototype",
+    "_postman_id": "d4a7e2e1-1234-5678-9abc-def012345678",
+    "description": "Minimal collection to test the FastAPI endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create College",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/colleges",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "colleges"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"ABC College\",\n  \"domain\": \"abc.edu\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/students",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"college_id\": \"{{COLLEGE_ID}}\",\n  \"name\": \"Srujana\",\n  \"email\": \"srujana@example.com\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create Event",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/events",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "events"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"college_id\": \"{{COLLEGE_ID}}\",\n  \"title\": \"Intro to Git\",\n  \"type\": \"Workshop\",\n  \"starts_at\": \"2025-09-10T10:00:00\",\n  \"ends_at\": \"2025-09-10T13:00:00\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Register Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/events/{{EVENT_ID}}/register",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "events",
+            "{{EVENT_ID}}",
+            "register"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student_id\": \"{{STUDENT_ID}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Mark Attendance",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/events/{{EVENT_ID}}/attendance",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "events",
+            "{{EVENT_ID}}",
+            "attendance"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student_id\": \"{{STUDENT_ID}}\",\n  \"present\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Submit Feedback",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/events/{{EVENT_ID}}/feedback",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "events",
+            "{{EVENT_ID}}",
+            "feedback"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student_id\": \"{{STUDENT_ID}}\",\n  \"rating\": 5,\n  \"comment\": \"Great!\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Report: Event Popularity",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/reports/event-popularity?college_id={{COLLEGE_ID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reports",
+            "event-popularity"
+          ],
+          "query": [
+            {
+              "key": "college_id",
+              "value": "{{COLLEGE_ID}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Report: Attendance %",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/reports/attendance/{{EVENT_ID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reports",
+            "attendance",
+            "{{EVENT_ID}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Report: Avg Feedback",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/reports/feedback/{{EVENT_ID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reports",
+            "feedback",
+            "{{EVENT_ID}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Report: Student Participation",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/reports/student-participation/{{STUDENT_ID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reports",
+            "student-participation",
+            "{{STUDENT_ID}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Report: Top Active Students",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/reports/top-active-students?college_id={{COLLEGE_ID}}&limit=3",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reports",
+            "top-active-students"
+          ],
+          "query": [
+            {
+              "key": "college_id",
+              "value": "{{COLLEGE_ID}}"
+            },
+            {
+              "key": "limit",
+              "value": "3"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "COLLEGE_ID",
+      "value": ""
+    },
+    {
+      "key": "EVENT_ID",
+      "value": ""
+    },
+    {
+      "key": "STUDENT_ID",
+      "value": ""
+    }
+  ]
+}
